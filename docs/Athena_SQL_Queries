@@ -1,0 +1,31 @@
+-- Which wells contribute the most to total oil production, and how much of total production does each well represent?
+SELECT
+    w.wellbore_name,
+    ROUND(SUM(d.oil_volume), 2) AS total_oil,
+    ROUND(
+        SUM(d.oil_volume) * 100.0 /
+        SUM(SUM(d.oil_volume)) OVER (),
+        2
+    ) AS oil_contribution_pct
+FROM daily_production_parquet d
+JOIN wells_parquet w
+    ON d.npd_wellbore_code = w.npd_wellbore_code
+WHERE d.flow_kind = 'production'
+GROUP BY w.wellbore_name
+ORDER BY total_oil DESC;
+
+
+-- Which wells have the highest average oil production per day when they are producing?
+SELECT
+    w.wellbore_name,
+    COUNT(*) AS producing_days,
+    ROUND(AVG(d.oil_volume), 2) AS avg_daily_oil,
+    ROUND(AVG(d.on_stream_hours), 2) AS avg_on_stream_hours
+FROM daily_production_parquet d
+JOIN wells_parquet w
+    ON d.npd_wellbore_code = w.npd_wellbore_code
+WHERE d.flow_kind = 'production'
+  AND d.oil_volume > 0
+GROUP BY w.wellbore_name
+ORDER BY avg_daily_oil DESC;
+

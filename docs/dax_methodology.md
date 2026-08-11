@@ -41,7 +41,7 @@ DIVIDE(
 
 ### Interpretation
 
-A higher GOR indicates a greater volume of gas produced relative to oil production.
+A higher Gas-Oil Ratio indicates a greater volume of gas produced relative to oil production.
 
 The measure is calculated dynamically based on the selected data context. Therefore, selecting a particular well or time period changes the resulting ratio.
 
@@ -176,7 +176,7 @@ The DAX methodology supports the operational analysis presented in the Power BI 
 
 | Measure               | Purpose                                                |
 | --------------------- | ------------------------------------------------------ |
-| GOR                   | Measures gas production relative to oil production     |
+| Gas-Oil Ratio         | Measures gas production relative to oil production     |
 | Water-Oil Ratio       | Measures produced water relative to oil production     |
 | Average Well Uptime % | Measures average operational availability across wells |
 
